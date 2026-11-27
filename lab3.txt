@@ -1,0 +1,87 @@
+ЗАДАНИЕ 1.
+from urllib.parse import quote
+
+def build_url(base_url, *segments, **params):
+    """Формирует корректный URL из базового адреса, сегментов пути и query-параметров."""
+    if not base_url or not base_url.strip():
+        raise ValueError("Базовый URL не может быть пустым")
+    clean_base = base_url.strip().rstrip("/")
+    clean_segments = []
+    for seg in segments:
+        if not isinstance(seg, str) or not seg.strip():
+            raise ValueError("Сегмент пути не может быть пустым")
+        clean_segments.append(seg.strip().strip("/"))
+    url = "/".join([clean_base, *clean_segments]) if clean_segments else clean_base
+    query_parts = []
+    for key, value in params.items():
+        if value is None:
+            continue
+        encoded_key = quote(str(key), safe="")
+        encoded_val = quote(str(value), safe="")
+        query_parts.append(f"{encoded_key}={encoded_val}")
+    if query_parts:
+        url = f"{url}?{'&'.join(query_parts)}"
+    return url
+if __name__ == "__main__":
+    print(build_url("https://example.com", "api", "v1", user="anna", page=2))
+    print(build_url("https://developer.mozilla.org/", "ru", "docs", "Learn_web_development"))
+    print(build_url("https://example.com/search", q="deep learning", lang="ru", page=1))
+
+ЗАДАНИЕ 2.
+def test_build_url_ok():
+    res = build_url("https://example.com", "api", "v1", user="anna", page=2)
+    assert res == "https://example.com/api/v1?user=anna&page=2"
+def test_build_url_empty_segment_raises():
+    try:
+        build_url("https://example.com", "", "v1")
+    except ValueError as e:
+        assert "пуст" in str(e).lower()
+    else:
+        assert False, "Ожидали ValueError для пустого сегмента пути"
+def test_build_url_slash_joining():
+    res = build_url("https://ex.com/", "/api/", "/v2/")
+    assert res == "https://ex.com/api/v2"
+def test_build_url_no_query_params():
+    res = build_url("https://example.com", "docs", "python")
+    assert res == "https://example.com/docs/python"
+    assert "?" not in res
+def test_build_url_ignore_none_and_encode_spaces():
+    res = build_url("https://example.com", "search", q="deep learning", filter=None, page=1)
+    assert res == "https://example.com/search?q=deep%20learning&page=1"
+def test_build_url_long_chain():
+    res = build_url("https://shop.example.org", "catalog", "electronics", "laptops", "gaming")
+    assert res == "https://shop.example.org/catalog/electronics/laptops/gaming"
+def run_all_tests():
+    test_build_url_ok()
+    test_build_url_empty_segment_raises()
+    test_build_url_slash_joining()
+    test_build_url_no_query_params()
+    test_build_url_ignore_none_and_encode_spaces()
+    test_build_url_long_chain()
+    print("Все unit-тесты успешно пройдены!")
+
+ЗАДАНИЕ 3.
+from urllib.parse import quote
+
+QueryValue = str | int | float | bool | None
+def build_url(base_url: str, *segments: str, **params: QueryValue) -> str:
+    """Формирует корректный URL из базового адреса, сегментов пути и query-параметров."""
+    if not base_url or not base_url.strip():
+        raise ValueError("Базовый URL не может быть пустым")
+    clean_base: str = base_url.strip().rstrip("/")
+    clean_segments: list[str] = []
+    for seg in segments:
+        if not seg.strip():
+            raise ValueError("Сегмент пути не может быть пустым")
+        clean_segments.append(seg.strip().strip("/"))
+    url: str = "/".join([clean_base, *clean_segments]) if clean_segments else clean_base
+    query_parts: list[str] = []
+    for key, value in params.items():
+        if value is None:
+            continue
+        encoded_key: str = quote(str(key), safe="")
+        encoded_val: str = quote(str(value), safe="")
+        query_parts.append(f"{encoded_key}={encoded_val}")
+    if query_parts:
+        url = f"{url}?{'&'.join(query_parts)}"
+    return url
