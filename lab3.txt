@@ -85,3 +85,5 @@ def build_url(base_url: str, *segments: str, **params: QueryValue) -> str:
     if query_parts:
         url = f"{url}?{'&'.join(query_parts)}"
     return url
+ЗАДАНИЕ 5.
+
