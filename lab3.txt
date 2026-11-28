@@ -86,4 +86,46 @@ def build_url(base_url: str, *segments: str, **params: QueryValue) -> str:
         url = f"{url}?{'&'.join(query_parts)}"
     return url
 ЗАДАНИЕ 5.
-
+# 1. Неизменяемые сведения о приеме (кортеж)
+appointment: tuple[str, int, str] = ("16.10.2026", 312, "Смирнова")
+ 
+# 2. Номера медицинских карт в порядке записи (список)
+queue: list[int] = [2104, 2121, 2140, 2158, 2173, 2190]
+ 
+# 3. Номера карт посетивших врача без повторений (множество)
+visited: set[int] = {2104, 2140, 2158, 2190}
+ 
+# 4. Соответствие номеров карт и ФИО пациентов (словарь)
+patients: dict[int, str] = {
+    2104: "Мария Волкова",
+    2121: "Алексей Ким",
+    2140: "Елена Соколова",
+    2158: "Дмитрий Орлов",
+    2173: "Ольга Морозова",
+    2190: "Игорь Петров",
+}
+ 
+print(f"Прием: {appointment[0]}, кабинет {appointment[1]}, "
+      f"врач {appointment[2]}")
+print("Запись пациентов:", ", ".join(map(str, queue)))
+print("Пациенты, посетившие врача:", ", ".join(map(str, sorted(visited))))
+patients_str = "; ".join(f"{card} - {fio}" for card, fio in patients.items())
+print(f"Пациенты: {patients_str}")
+print()
+ 
+# Добавление нового пациента в конец очереди
+new_card: int = 2207
+queue.append(new_card)
+patients[new_card] = "Наталья Лебедева"
+ 
+# Проверка факта посещения по номеру карты
+check_card: int = 2140
+visited_status: str = "да" if check_card in visited else "нет"
+ 
+# Получение ФИО пациента по номеру карты
+lookup_card: int = 2121
+patient_fio: str = patients.get(lookup_card, "Пациент не найден")
+ 
+print("После добавления пациента:", ", ".join(map(str, queue)))
+print(f"Пациент {check_card} посетил врача: {visited_status}")
+print(f"ФИО пациента {lookup_card}: {patient_fio}")
