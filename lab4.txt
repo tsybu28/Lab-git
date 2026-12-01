@@ -1,0 +1,115 @@
+1.
+
+grades = [5, 4, 3, 5, 4]
+
+i = 1
+for grade in grades:
+    print(f"{i}: {grade}")
+    i += 1
+
+for i, grade in enumerate(grades, start=1):
+    print(f"{i}: {grade}")
+
+2.
+
+names = ["Анна", "Борис", "Виктор", "Галина"]
+grades = [5, 4, 5, 3]
+
+result = [f"{name}: {grade}" for name, grade in zip(names, grades)]
+print(result)
+
+3.
+
+squares_loop = []
+for x in range(101):
+    if x % 2 == 0:
+        squares_loop.append(x ** 2)
+
+squares_comp = [x ** 2 for x in range(101) if x % 2 == 0]
+
+print(squares_loop == squares_comp)
+
+4.
+
+words = ["python", "код", "список", "код", "словарь"]
+
+lengths_loop = {}
+for word in words:
+    lengths_loop[word] = len(word)
+
+lengths_comp = {word: len(word) for word in words}
+
+print(lengths_loop)
+print(lengths_comp)
+
+5.
+
+students = [
+    {"name": "Анна", "score": 85, "attempts": 1},
+    {"name": "Борис", "score": 55, "attempts": 2},
+    {"name": "Виктор", "score": 70, "attempts": 4},
+    {"name": "Галина", "score": 60, "attempts": 3},
+    {"name": "Дмитрий", "score": 92, "attempts": 2},
+]
+
+passed_loop = []
+for s in students:
+    if s["score"] >= 60 and s["attempts"] <= 3:
+        passed_loop.append(s["name"])
+
+passed_comp = [
+    s["name"]
+    for s in students
+    if s["score"] >= 60 and s["attempts"] <= 3
+]
+
+print(passed_loop)
+print(passed_comp)
+print(passed_loop == passed_comp)
+
+
+6.
+
+import time
+
+sizes = [10_000, 100_000, 1_000_000]
+runs = 7
+
+for size in sizes:
+    data = list(range(size))
+    loop_times = []
+    comp_times = []
+
+    for _ in range(runs):
+        start = time.time()
+        res_loop = []
+        for x in data:
+            if x % 2 == 0:
+                res_loop.append(x ** 2)
+        loop_times.append(time.time() - start)
+
+        start = time.time()
+        res_comp = [x ** 2 for x in data if x % 2 == 0]
+        comp_times.append(time.time() - start)
+
+    avg_loop = sum(loop_times) / runs
+    avg_comp = sum(comp_times) / runs
+
+    print(f"Размер: {size}")
+    print("  loop:", [round(t, 6) for t in loop_times], f"| среднее: {avg_loop:.6f}")
+    print("  comp:", [round(t, 6) for t in comp_times], f"| среднее: {avg_comp:.6f}")
+
+7.
+
+dates = ["01.05", "02.05", "03.05", "04.05"]
+temperatures = [18, 23, 27, 21]
+threshold = 22
+
+for i, (date, temp) in enumerate(zip(dates, temperatures), start=1):
+    print(f"{i}. {date}: {temp}°C")
+
+hot_days = [date for date, temp in zip(dates, temperatures) if temp > threshold]
+temp_dict = {date: temp for date, temp in zip(dates, temperatures)}
+
+print("Дни выше порога:", hot_days)
+print("Словарь:", temp_dict)
