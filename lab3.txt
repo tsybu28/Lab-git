@@ -1,131 +1,105 @@
-ЗАДАНИЕ 1.
-from urllib.parse import quote
+1.
 
-def build_url(base_url, *segments, **params):
-    """Формирует корректный URL из базового адреса, сегментов пути и query-параметров."""
-    if not base_url or not base_url.strip():
-        raise ValueError("Базовый URL не может быть пустым")
-    clean_base = base_url.strip().rstrip("/")
-    clean_segments = []
-    for seg in segments:
-        if not isinstance(seg, str) or not seg.strip():
-            raise ValueError("Сегмент пути не может быть пустым")
-        clean_segments.append(seg.strip().strip("/"))
-    url = "/".join([clean_base, *clean_segments]) if clean_segments else clean_base
-    query_parts = []
-    for key, value in params.items():
-        if value is None:
-            continue
-        encoded_key = quote(str(key), safe="")
-        encoded_val = quote(str(value), safe="")
-        query_parts.append(f"{encoded_key}={encoded_val}")
-    if query_parts:
-        url = f"{url}?{'&'.join(query_parts)}"
-    return url
-if __name__ == "__main__":
-    print(build_url("https://example.com", "api", "v1", user="anna", page=2))
-    print(build_url("https://developer.mozilla.org/", "ru", "docs", "Learn_web_development"))
-    print(build_url("https://example.com/search", q="deep learning", lang="ru", page=1))
+lst = [10, 20, 30, 40, 50, 60]
+tpl = (10, 20, 30, 40, 50, 60)
+lst_id_before = id(lst)
+tpl_id_before = id(tpl)
+print(type(lst), lst_id_before)
+print(type(tpl), tpl_id_before)
+lst[0] = 99
+lst_id_after = id(lst)
+print(lst_id_before, lst_id_after, lst_id_before == lst_id_after)
+new_tpl = (99, ) + tpl[1:]
+tpl_id_after = id(new_tpl)
+print(tpl_id_before, tpl_id_after, tpl_id_before == tpl_id_after)
 
-ЗАДАНИЕ 2.
-def test_build_url_ok():
-    res = build_url("https://example.com", "api", "v1", user="anna", page=2)
-    assert res == "https://example.com/api/v1?user=anna&page=2"
-def test_build_url_empty_segment_raises():
-    try:
-        build_url("https://example.com", "", "v1")
-    except ValueError as e:
-        assert "пуст" in str(e).lower()
-    else:
-        assert False, "Ожидали ValueError для пустого сегмента пути"
-def test_build_url_slash_joining():
-    res = build_url("https://ex.com/", "/api/", "/v2/")
-    assert res == "https://ex.com/api/v2"
-def test_build_url_no_query_params():
-    res = build_url("https://example.com", "docs", "python")
-    assert res == "https://example.com/docs/python"
-    assert "?" not in res
-def test_build_url_ignore_none_and_encode_spaces():
-    res = build_url("https://example.com", "search", q="deep learning", filter=None, page=1)
-    assert res == "https://example.com/search?q=deep%20learning&page=1"
-def test_build_url_long_chain():
-    res = build_url("https://shop.example.org", "catalog", "electronics", "laptops", "gaming")
-    assert res == "https://shop.example.org/catalog/electronics/laptops/gaming"
-def run_all_tests():
-    test_build_url_ok()
-    test_build_url_empty_segment_raises()
-    test_build_url_slash_joining()
-    test_build_url_no_query_params()
-    test_build_url_ignore_none_and_encode_spaces()
-    test_build_url_long_chain()
-    print("Все unit-тесты успешно пройдены!")
+2.
 
-ЗАДАНИЕ 3.
-from urllib.parse import quote
+data_list = [1, 2, 3, 2, 4, 5, 1, 6, 3, 7, 5, 2]
+data_set = set(data_list)
+print("Список:", data_list)
+print("Множество:", data_set)
+print("Длина списка:", len(data_list))
+print("Длина множества:", len(data_set))
+print("Разница:", len(data_list) — len(data_set))
 
-QueryValue = str | int | float | bool | None
-def build_url(base_url: str, *segments: str, **params: QueryValue) -> str:
-    """Формирует корректный URL из базового адреса, сегментов пути и query-параметров."""
-    if not base_url or not base_url.strip():
-        raise ValueError("Базовый URL не может быть пустым")
-    clean_base: str = base_url.strip().rstrip("/")
-    clean_segments: list[str] = []
-    for seg in segments:
-        if not seg.strip():
-            raise ValueError("Сегмент пути не может быть пустым")
-        clean_segments.append(seg.strip().strip("/"))
-    url: str = "/".join([clean_base, *clean_segments]) if clean_segments else clean_base
-    query_parts: list[str] = []
-    for key, value in params.items():
-        if value is None:
-            continue
-        encoded_key: str = quote(str(key), safe="")
-        encoded_val: str = quote(str(value), safe="")
-        query_parts.append(f"{encoded_key}={encoded_val}")
-    if query_parts:
-        url = f"{url}?{'&'.join(query_parts)}"
-    return url
-ЗАДАНИЕ 5.
-# 1. Неизменяемые сведения о приеме (кортеж)
-appointment: tuple[str, int, str] = ("16.10.2026", 312, "Смирнова")
- 
-# 2. Номера медицинских карт в порядке записи (список)
-queue: list[int] = [2104, 2121, 2140, 2158, 2173, 2190]
- 
-# 3. Номера карт посетивших врача без повторений (множество)
-visited: set[int] = {2104, 2140, 2158, 2190}
- 
-# 4. Соответствие номеров карт и ФИО пациентов (словарь)
-patients: dict[int, str] = {
-    2104: "Мария Волкова",
-    2121: "Алексей Ким",
-    2140: "Елена Соколова",
-    2158: "Дмитрий Орлов",
-    2173: "Ольга Морозова",
-    2190: "Игорь Петров",
+3.
+
+import timeit
+sizes = [1_000, 10_000, 100_000]
+iterations = 1_000
+print(f"{'Размер':<10} | {'list (есть)':<14} | {'list (нет)':<14} | {'set (есть)':<14} | {'set (нет)':<14}")
+print("-" * 76)
+for size in sizes:
+	data_list = list(range(size))
+	data_set = set(data_list)
+	present_val = size // 2
+	absent_val = -1
+	t_list_present = timeit.timeit(lambda: present_val in data_list, 	number=iterations)
+	t_list_absent = timeit.timeit(lambda: absent_val in data_list, 	number=iterations)
+	t_set_present = timeit.timeit(lambda: present_val in data_set, 	number=iterations)
+	t_set_absent = timeit.timeit(lambda: absent_val in data_set, 	number=iterations)
+
+	print(
+		f"{size:<10} | "
+		f"{t_list_present:<14.6f} | "
+		f"{t_list_absent:<14.6f} | "
+		f"{t_set_present:<14.6f} | "
+		f"{t_set_absent:<14.6f}"
+	 )
+
+4. 
+
+>>> import sys
+
+users = {
+	101: "Анна",
+	102: "Борис",
+	103: "Виктор",
+	104: "Галина",
+	105: "Дмитрий",
+	106: "Елена",
+	107: "Жанна",
+	108: "Иван",
+	109: "Кира",
+	110: "Леонид",
 }
- 
-print(f"Прием: {appointment[0]}, кабинет {appointment[1]}, "
-      f"врач {appointment[2]}")
+
+print("Значение по ключу 105:", users[105])
+sample_list = list(users.values())
+sample_tuple = tuple(users.values())
+sample_set = set(users.values())
+sample_dict = users
+
+print("list:", sys.getsizeof(sample_list))
+print("tuple:", sys.getsizeof(sample_tuple))
+print("set:", sys.getsizeof(sample_set))
+print("dict:", sys.getsizeof(sample_dict))
+
+5.3.
+
+appointment = ("16.10.2026", 312, "Смирнова")
+queue = [2104, 2121, 2140, 2158, 2173, 2190]
+visited = {2104, 2140, 2158, 2190}
+patients = {
+	2104: "Мария Волкова",
+	2121: "Алексей Ким",
+	2140: "Елена Соколова",
+	2158: "Дмитрий Орлов",
+	2173: "Ольга Морозова",
+	2190: "Сергей Павлов",
+}
+print(f"Прием: {appointment[0]}, кабинет {appointment[1]}, врач {appointment[2]}")
 print("Запись пациентов:", ", ".join(map(str, queue)))
 print("Пациенты, посетившие врача:", ", ".join(map(str, sorted(visited))))
-patients_str = "; ".join(f"{card} - {fio}" for card, fio in patients.items())
-print(f"Пациенты: {patients_str}")
+print("Пациенты:", "; ".join(f"{card} - {name}" for card, name in patients.items()))
 print()
- 
-# Добавление нового пациента в конец очереди
-new_card: int = 2207
-queue.append(new_card)
-patients[new_card] = "Наталья Лебедева"
- 
-# Проверка факта посещения по номеру карты
-check_card: int = 2140
-visited_status: str = "да" if check_card in visited else "нет"
- 
-# Получение ФИО пациента по номеру карты
-lookup_card: int = 2121
-patient_fio: str = patients.get(lookup_card, "Пациент не найден")
- 
+new_patient_card = 2207
+queue.append(new_patient_card)
+check_visit_card = 2140
+has_visited = "да" if check_visit_card in visited else "нет"
+lookup_name_card = 2121
+patient_name = patients[lookup_name_card]
 print("После добавления пациента:", ", ".join(map(str, queue)))
-print(f"Пациент {check_card} посетил врача: {visited_status}")
-print(f"ФИО пациента {lookup_card}: {patient_fio}")
+print(f"Пациент {check_visit_card} посетил врача: {has_visited}")
+print(f"ФИО пациента {lookup_name_card}: {patient_name}")
